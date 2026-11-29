@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://balalapei-crypto.github.io/sitemap.xml
+Sitemap: https://peipeiyang.com/sitemap.xml

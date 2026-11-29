@@ -24,7 +24,7 @@ WIDTHS = (800, 1600, 2400)
 NEEDS_ALPHA = {"logo-foundation"}  # the only PNG with real transparency
 PLACEHOLDERS = "--placeholders" in sys.argv
 BUILD_VERSION = int(time.time())
-SITE_URL = "https://balalapei-crypto.github.io/"  # switch to "https://peipeiyang.com/" AND re-add the CNAME file only after the domain is bought and DNS points at GitHub Pages
+SITE_URL = "https://peipeiyang.com/"  # custom domain (DNS -> GitHub Pages)
 
 
 def esc(s):
@@ -615,7 +615,7 @@ def main():
     from extras import write_extras
     pages = [""] + ["about/"] + ["%s/" % p["slug"] for p in site.ready]
     write_extras(PUBLIC, site_url=SITE_URL, pages=pages)
-    # custom domain: when peipeiyang.com is live, add write("CNAME", "peipeiyang.com\n") here so it survives every build
+    write("CNAME", "peipeiyang.com\n")  # GitHub Pages custom domain; must survive every build
     prune_assets()
     if "--serve" in sys.argv:
         os.chdir(PUBLIC)
