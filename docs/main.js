@@ -183,34 +183,63 @@
     var pages = el.querySelectorAll('.fpage');
     if (pages.length < 2) return;
 
-    var current = 0, timer = null, incoming = null, onScreen = false;
+    var current = 0, dwell = null, incoming = null, onScreen = false, nearScreen = false;
+    var backLoads = new WeakMap();
+
+    function decodeBack(page) {
+      var image = page.querySelector('.fback img');
+      if (!image) return Promise.resolve(true);
+      if (backLoads.has(image)) return backLoads.get(image);
+      if (!image.hasAttribute('src')) image.src = image.dataset.src;
+
+      var pending = image.decode().then(function () {
+        image.classList.add('is-loaded');
+        backLoads.delete(image);
+        return true;
+      }, function () {
+        image.classList.remove('is-loaded');
+        image.removeAttribute('src');
+        backLoads.delete(image);
+        return false;
+      });
+      backLoads.set(image, pending);
+      return pending;
+    }
+
+    function preloadBacks() {
+      if (nearScreen && !motion.matches && !document.hidden) pages.forEach(decodeBack);
+    }
 
     function hold() {
-      // The backs overlap in the viewport, so give only the current sheet a URL.
-      var back = pages[current].querySelector('.fback img');
-      if (back && !back.hasAttribute('src')) back.src = back.dataset.src;
-      timer = setTimeout(function () {
-        timer = null;
+      var turn = {};
+      dwell = turn;
+      turn.timer = setTimeout(function () {
         var next = (current + 1) % pages.length;
-        var image = pages[next].querySelector('.ffront img');
-        if (!image.complete || !image.naturalWidth || (back && !back.complete)) {
-          hold();
-          return;
-        }
-        if (back && back.naturalWidth) back.classList.add('is-loaded');
-        incoming = next;
-        pages[next].classList.add('is-next');
-        pages[current].classList.add('is-turning');
+        var front = pages[next].querySelector('.ffront img');
+        // Decode the actual faces again before each turn so this also covers later loops.
+        Promise.all([decodeBack(pages[current]), decodeBack(pages[next]), front.decode().catch(function () {
+          return false;
+        })]).then(function (ready) {
+          if (dwell !== turn) return;
+          dwell = null;
+          if (ready.includes(false)) {
+            sync();
+            return;
+          }
+          incoming = next;
+          pages[next].classList.add('is-next');
+          pages[current].classList.add('is-turning');
+        });
       }, holdTime);
     }
 
     function sync() {
       var playing = onScreen && !document.hidden && !motion.matches;
       el.classList.toggle('is-playing', playing);
-      if (!playing) {
-        clearTimeout(timer);
-        timer = null;
-      } else if (timer === null && incoming === null) {
+      if (!playing && dwell !== null) {
+        clearTimeout(dwell.timer);
+        dwell = null;
+      } else if (playing && dwell === null && incoming === null) {
         hold();
       }
     }
@@ -236,9 +265,17 @@
         pages[0].classList.add('is-current');
         pages[0].removeAttribute('aria-hidden');
       }
+      preloadBacks();
       sync();
     });
-    document.addEventListener('visibilitychange', sync);
+    document.addEventListener('visibilitychange', function () {
+      preloadBacks();
+      sync();
+    });
+    new IntersectionObserver(function (entries) {
+      nearScreen = entries[entries.length - 1].isIntersecting;
+      preloadBacks();
+    }, { rootMargin: '300px' }).observe(el);
     new IntersectionObserver(function (entries) {
       onScreen = entries[entries.length - 1].intersectionRatio >= .01;
       sync();

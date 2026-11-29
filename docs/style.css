@@ -404,7 +404,7 @@ body.page-dark .site-footer { color: #9a9a9e; }
   --board-thickness: clamp(2px, .3vw, 4px);
   --floor-depth: calc(tan(var(--front-lean)) - tan(var(--rear-lean)));
   position: absolute;
-  top: 36%;
+  top: 31%;
   left: 51%;
   width: calc(var(--cw, 49%) * .95);
   aspect-ratio: var(--pa, 748 / 578);
@@ -549,10 +549,10 @@ body.page-dark .site-footer { color: #9a9a9e; }
   border-radius: inherit;
 }
 .flipcal .fback {
-  background: linear-gradient(132deg, #fffdf4, #f1eadd 75%, #e6ddcd);
+  background: linear-gradient(132deg, #f5f4f1, #e9e7e3 75%, #dfdcd6);
   transform: rotateX(180deg);
 }
-.flipcal .fback img:not(.is-loaded) { opacity: 0; }
+.flipcal .fback img:not(.is-loaded) { visibility: hidden; }
 .flipcal .ffront::before, .flipcal .fback::before,
 .flipcal .ffront::after, .flipcal .fback::after {
   content: "";
@@ -626,7 +626,7 @@ body.page-dark .site-footer { color: #9a9a9e; }
     animation-timing-function: cubic-bezier(.48,.03,.71,.72);
   }
   52% {
-    transform: rotateX(170deg) scaleY(.60) skewX(-2deg);
+    transform: rotateX(170deg) scaleY(.40) skewX(-2deg);
     animation-timing-function: cubic-bezier(.3,.24,.52,1);
   }
   100% { transform: rotateX(328deg) scaleY(1) skewX(0); }
@@ -641,16 +641,15 @@ body.page-dark .site-footer { color: #9a9a9e; }
 }
 @media (max-width: 900px) {
   .flipcal .cal { --camera-scale-y: 1; width: 57%; }
-  .flipcal { aspect-ratio: 1; }
+  .flipcal { aspect-ratio: 8 / 7; }
 }
 @media (max-width: 600px) {
   .flipcal .cal {
     --camera-yaw: 23deg;
-    top: 34%;
     left: 46.5%;
     width: min(calc(54% + 36px), 64%);
   }
-  .flipcal { aspect-ratio: 6 / 7; }
+  .flipcal { aspect-ratio: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flipcal .fpage.is-turning,
@@ -667,3 +666,6 @@ body.page-dark .site-footer { color: #9a9a9e; }
 .extlink { color: var(--blue); text-decoration: none; }
 .extlink:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) { .vidpair { gap: 12px; } }
+
+/* the serif's hyphen is drawn slanted; use the sans hyphen in big titles */
+.hy { font-family: var(--sans); font-weight: 400; font-size: .78em; display: inline-block; transform: translateY(-.06em); margin: 0 .02em; }

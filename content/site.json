@@ -119,7 +119,7 @@
     "experience": [
       {
         "title": "One-Forty · Design Manager · joined 2017",
-        "detail": "One-Forty is a Taiwan-based nonprofit, founded in 2015, that supports Southeast Asian migrant workers through education and systemic support; it says it has reached over 120,000 migrant workers. I joined in 2017 as its first in-house designer and became Design Manager in 2024. I lead design for brand identities, publications, exhibitions, websites and app interfaces. The organisation’s Good Book Companion learning kit, which I worked on, received the 2020 Golden Pin Design Award (Special Award for Social Design) and the 2021 Good Design Award Gold Award (Japan)."
+        "detail": "One-Forty is a Taiwan-based nonprofit supporting Southeast Asian migrant workers through education. I joined in 2017 as its first in-house designer and became Design Manager in 2024, leading design for brand, publications, exhibitions, websites and apps. Its Good Book Companion learning kit, which I worked on, won the 2020 Golden Pin Design Award (Special Award for Social Design) and the 2021 Good Design Award Gold Award (Japan)."
       },
       {
         "title": "Freelance Visual Designer · 2019 – Present",
@@ -1384,6 +1384,7 @@
           "images": [
             {
               "src": "amnesty-calendar/flip-00.jpg",
+              "back": "amnesty-calendar/page-year.jpg",
               "name": "flip-00",
               "alt": "Opening page with the year 2025 and a yellow sunburst"
             },
@@ -1460,7 +1461,7 @@
               "alt": "December page of the 2025 calendar"
             }
           ],
-          "aspect": "1184 / 912",
+          "aspect": "7 / 5",
           "cw": 53
         },
         {

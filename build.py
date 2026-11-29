@@ -378,7 +378,7 @@ class Site:
 
     def project(self, p):
         slug = p["slug"]
-        title = "<br>".join(esc(t) for t in p["title"])
+        title = "<br>".join(esc(t).replace("-", '<span class="hy">-</span>') for t in p["title"])
         small = {"sm": " title-sm", "md": " title-md", "line": " title-line"}.get(p.get("title_size"), "")
         status = '<p class="status">%s</p>' % esc(p["status"]) if p.get("status") else ""
         body = (
@@ -447,10 +447,20 @@ class Site:
                     tag = self.img_tag(slug, finfo, im["alt"], "(min-width: 900px) 760px, 78vw")
                     back = ""
                     if im.get("back"):
-                        back_src = video_asset(im["back"])
+                        if im["back"] == "amnesty-calendar/page-year.jpg":
+                            # The year overview is also used in the gallery, where it needs a larger file.
+                            src = os.path.join(SRC, im["back"])
+                            back_src = "assets/%s/opening-back-1200.jpg" % slug
+                            dst = os.path.join(PUBLIC, back_src)
+                            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+                                run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "45",
+                                     "--resampleWidth", "1200", src, "--out", dst])
+                        else:
+                            back_src = video_asset(im["back"])
                         w, h = sips_size(os.path.join(PUBLIC, back_src))
-                        back = ('<img data-src="{PREFIX}%s" width="%d" height="%d" alt="" '
-                                'loading="lazy" decoding="async">') % (esc(back_src), w, h)
+                        # Defer this full-width source until the scene approaches the viewport.
+                        back = ('<img data-src="{PREFIX}%s" width="%d" height="%d" alt="">') % (
+                            esc(back_src), w, h)
                     pages.append(('<div class="fpage%s"%s><div class="ffront">%s</div>'
                                   '<div class="fback" aria-hidden="true">%s</div></div>') % (
                         " is-current" if k == 0 else "", ' aria-hidden="true"' if k else "", tag, back))
