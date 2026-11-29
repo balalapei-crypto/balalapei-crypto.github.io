@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(ROOT, "docs")
 SRC = os.path.join(ROOT, "assets-src")
 LOGO_DIR = "/Users/mac/Documents/作品集/logo-anim/final"
-WIDTHS = (800, 1600, 2400)
+WIDTHS = (800, 1200, 1600, 2000)
 NEEDS_ALPHA = {"logo-foundation"}  # the only PNG with real transparency
 PLACEHOLDERS = "--placeholders" in sys.argv
 BUILD_VERSION = int(time.time())
@@ -60,7 +60,7 @@ def make_image(src_rel, slug, name):
         fname = "%s-%d.%s" % (name, tw, ext)
         out = os.path.join(out_dir, fname)
         if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
-            cmd = ["sips", "-s", "format", "png"] if alpha else ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70" if tw >= 2000 else ("74" if tw >= 1200 else "80")]
+            cmd = ["sips", "-s", "format", "png"] if alpha else ["sips", "-s", "format", "jpeg", "-s", "formatOptions", "60" if tw >= 1500 else ("66" if tw >= 1200 else "78")]
             if tw != w:
                 cmd += ["--resampleWidth", str(tw)]
             run(cmd + [src, "--out", out])
@@ -190,7 +190,7 @@ class Site:
             '<header class="site-header">'
             '<a class="brand" href="{PREFIX}./" aria-label="Peipei, home">'
             '<img class="pe" src="{PREFIX}assets/brand/pe-still.png" width="88" height="88" alt="">'
-            '<img class="pe pe-anim" src="{PREFIX}assets/brand/pe.gif?v=3" width="88" height="88" alt="" decoding="async"></a>'
+            '<img class="pe pe-anim" src="{PREFIX}assets/brand/pe.gif?v=4" width="88" height="88" alt="" decoding="async"></a>'
             '<nav class="nav marquee" aria-label="Main"><div class="marquee-track">' + groups + '</div></nav>'
             '</header>'
         )
@@ -537,7 +537,7 @@ class Site:
             else:
                 n = len(blk["images"])
                 sizes = {"wide": "(min-width: 1280px) 960px, 100vw", "offset": "(min-width: 1280px) 983px, 100vw"}.get(
-                    t, "(min-width: 900px) %dvw, 100vw" % round(100 / n))
+                    t, "(min-width: 1280px) %dpx, (min-width: 900px) %dvw, 100vw" % (int((1184 - 20 * (n - 1)) / n), round(100 / n)))
                 figs = "".join(self.figure(slug, im, t, width=blk.get("width") if t in ("wide", "offset") else None, sizes=sizes)
                                for im in blk["images"])
                 cols = ' style="margin-top:%dpx;--cols:%d"' % (blk.get("mt", 32), n) if t in ("pair", "row") \
