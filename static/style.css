@@ -65,6 +65,9 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 figure { margin: 0; }
 figure img { width: 100%; border-radius: 0; }
 
+.foot-slogan { margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -.01em; }
+.page-about .foot-slogan { display: none; }
+.foot-slogan + p { margin: 0; }
 .site-footer { text-align: center; padding: 24px var(--pad) 48px; font-size: 14px; line-height: 1.35; color: var(--mute); }
 
 /* ---------- home ---------- */
@@ -391,16 +394,17 @@ body.page-dark .site-footer { color: #9a9a9e; }
 }
 .flipcal .cal {
   --camera-yaw: 29deg;
+  --camera-scale-y: .94;
   --stand-height: 104%;
   --stand-recess: -5px;
   --board-thickness: clamp(2px, .3vw, 4px);
   --floor-depth: calc(tan(var(--front-lean)) - tan(var(--rear-lean)));
   position: absolute;
-  top: 36.5%;
+  top: 36%;
   left: 51%;
   width: calc(var(--cw, 49%) * .95);
   aspect-ratio: var(--pa, 748 / 578);
-  transform: translateX(-50%) rotateZ(-4deg) rotateX(-17deg) rotateY(var(--camera-yaw));
+  transform: translateX(-50%) scaleY(var(--camera-scale-y)) rotateZ(-4deg) rotateX(-17deg) rotateY(var(--camera-yaw));
   transform-origin: 50% 0;
   transform-style: preserve-3d;
 }
@@ -533,7 +537,7 @@ body.page-dark .site-footer { color: #9a9a9e; }
   background: #f8f6ef;
   box-shadow: 0 1px 1px rgba(56,47,31,.22);
 }
-.flipcal .ffront img {
+.flipcal .ffront img, .flipcal .fback img {
   display: block;
   width: 100%;
   height: 100%;
@@ -544,6 +548,7 @@ body.page-dark .site-footer { color: #9a9a9e; }
   background: linear-gradient(132deg, #fffdf4, #f1eadd 75%, #e6ddcd);
   transform: rotateX(180deg);
 }
+.flipcal .fback img:not(.is-loaded) { opacity: 0; }
 .flipcal .ffront::before, .flipcal .fback::before,
 .flipcal .ffront::after, .flipcal .fback::after {
   content: "";
@@ -631,17 +636,17 @@ body.page-dark .site-footer { color: #9a9a9e; }
   100% { opacity: .42; }
 }
 @media (max-width: 900px) {
-  .flipcal .cal { width: 57%; }
+  .flipcal .cal { --camera-scale-y: 1; width: 57%; }
   .flipcal { aspect-ratio: 1; }
 }
 @media (max-width: 600px) {
   .flipcal .cal {
     --camera-yaw: 23deg;
-    top: 36%;
-    left: 48%;
-    width: calc(50% + 36px);
+    top: 34%;
+    left: 46.5%;
+    width: min(calc(54% + 36px), 64%);
   }
-  .flipcal { aspect-ratio: 4 / 5; }
+  .flipcal { aspect-ratio: 6 / 7; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flipcal .fpage.is-turning,

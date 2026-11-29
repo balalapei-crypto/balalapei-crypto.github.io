@@ -119,15 +119,11 @@
     "experience": [
       {
         "title": "One-Forty · Design Manager · joined 2017",
-        "detail": "One-Forty is a Taiwan-based nonprofit, founded in 2015, that supports Southeast Asian migrant workers through education and systemic support; it says it has reached over 120,000 migrant workers. I joined in 2017 as its first in-house designer and became Design Manager in 2024. I lead design for brand identities, publications, exhibitions, websites and app interfaces."
-      },
-      {
-        "title": "Awards for One-Forty",
-        "detail": "One-Forty received the 2020 Golden Pin Design Award, Special Award for Social Design, and the 2021 Good Design Award Gold Award (Japan), both for its Good Book Companion learning kit."
+        "detail": "One-Forty is a Taiwan-based nonprofit, founded in 2015, that supports Southeast Asian migrant workers through education and systemic support; it says it has reached over 120,000 migrant workers. I joined in 2017 as its first in-house designer and became Design Manager in 2024. I lead design for brand identities, publications, exhibitions, websites and app interfaces. The organisation’s Good Book Companion learning kit, which I worked on, received the 2020 Golden Pin Design Award (Special Award for Social Design) and the 2021 Good Design Award Gold Award (Japan)."
       },
       {
         "title": "Freelance Visual Designer · 2019 – Present",
-        "detail": "I designed books and brand materials for ZAZA, identity, merchandise and annual report materials for the Liang-shean Tang Social Welfare Foundation, and donor materials and annual reports for Amnesty International Taiwan. I also designed books and exhibition graphics for Kari."
+        "detail": "Alongside this work I take on a range of projects: books, brand identities, annual reports, exhibition graphics and campaign materials. I have designed for more than five nonprofit organisations, working on issues such as human rights, education, diplomacy and social work."
       }
     ],
     "current_role": "Design Manager at One-Forty / Freelance Visual Designer",
@@ -1394,66 +1390,79 @@
             },
             {
               "src": "amnesty-calendar/flip-01-jan.jpg",
+              "back": "amnesty-calendar/back-01.jpg",
               "name": "flip-01-jan",
               "alt": "January page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-02-feb.jpg",
+              "back": "amnesty-calendar/back-02.jpg",
               "name": "flip-02-feb",
               "alt": "February page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-03-mar.jpg",
+              "back": "amnesty-calendar/back-03.jpg",
               "name": "flip-03-mar",
               "alt": "March page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-04-apr.jpg",
+              "back": "amnesty-calendar/back-04.jpg",
               "name": "flip-04-apr",
               "alt": "April page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-05-may.jpg",
+              "back": "amnesty-calendar/back-05.jpg",
               "name": "flip-05-may",
               "alt": "May page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-06-jun.jpg",
+              "back": "amnesty-calendar/back-06.jpg",
               "name": "flip-06-jun",
               "alt": "June page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-07-jul.jpg",
+              "back": "amnesty-calendar/back-07.jpg",
               "name": "flip-07-jul",
               "alt": "July page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-08-aug.jpg",
+              "back": "amnesty-calendar/back-08.jpg",
               "name": "flip-08-aug",
               "alt": "August page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-09-sep.jpg",
+              "back": "amnesty-calendar/back-09.jpg",
               "name": "flip-09-sep",
               "alt": "September page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-10-oct.jpg",
+              "back": "amnesty-calendar/back-10.jpg",
               "name": "flip-10-oct",
               "alt": "October page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-11-nov.jpg",
+              "back": "amnesty-calendar/back-11.jpg",
               "name": "flip-11-nov",
               "alt": "November page of the 2025 calendar"
             },
             {
               "src": "amnesty-calendar/flip-12-dec.jpg",
+              "back": "amnesty-calendar/back-12.jpg",
               "name": "flip-12-dec",
               "alt": "December page of the 2025 calendar"
             }
           ],
-          "cw": 49
+          "aspect": "1184 / 912",
+          "cw": 53
         },
         {
           "type": "info"

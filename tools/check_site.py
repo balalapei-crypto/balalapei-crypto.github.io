@@ -18,7 +18,7 @@ DEFAULT_PUBLIC = Path('/Users/mac/Desktop/portfolio-website/site/docs')
 LARGE_FILE_BYTES = 1_500_000
 # 已知動畫：仍列 WARN，白名單僅補充原因，不隱藏超標。
 KNOWN_LARGE = {'assets/brand/pe.gif': '已知品牌動畫，約 1.7 MB'}
-FOOTER = '© Peipei Yang 2026'
+FOOTER = 'A little fluid. A little me. © Peipei Yang 2026'
 CSS_TOKEN = re.compile(
     r'/\*.*?\*/|url\(\s*(?:"(?:\\.|[^"\\])*"|'
     r"'(?:\\.|[^'\\])*'|(?:\\.|[^)\\])*)\s*\)|"

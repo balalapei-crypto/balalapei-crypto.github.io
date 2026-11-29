@@ -186,14 +186,18 @@
     var current = 0, timer = null, incoming = null, onScreen = false;
 
     function hold() {
+      // The backs overlap in the viewport, so give only the current sheet a URL.
+      var back = pages[current].querySelector('.fback img');
+      if (back && !back.hasAttribute('src')) back.src = back.dataset.src;
       timer = setTimeout(function () {
         timer = null;
         var next = (current + 1) % pages.length;
-        var image = pages[next].querySelector('img');
-        if (!image.complete || !image.naturalWidth) {
+        var image = pages[next].querySelector('.ffront img');
+        if (!image.complete || !image.naturalWidth || (back && !back.complete)) {
           hold();
           return;
         }
+        if (back && back.naturalWidth) back.classList.add('is-loaded');
         incoming = next;
         pages[next].classList.add('is-next');
         pages[current].classList.add('is-turning');

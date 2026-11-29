@@ -196,7 +196,8 @@ class Site:
         )
 
     def footer(self):
-        return '<footer class="site-footer">%s</footer>' % esc(self.c["site"]["footer"])
+        slogan = " ".join(self.c["about"].get("tagline", []))
+        return '<footer class="site-footer"><p class="foot-slogan">%s</p> <p>%s</p></footer>' % (esc(slogan), esc(self.c["site"]["footer"]))
 
     def page(self, depth, title, desc, body, body_class="", current=""):
         prefix = "../" * depth
@@ -444,9 +445,15 @@ class Site:
                 for k, im in enumerate(blk["images"]):
                     finfo = make_image(im["src"], slug, im["name"])
                     tag = self.img_tag(slug, finfo, im["alt"], "(min-width: 900px) 760px, 78vw")
+                    back = ""
+                    if im.get("back"):
+                        back_src = video_asset(im["back"])
+                        w, h = sips_size(os.path.join(PUBLIC, back_src))
+                        back = ('<img data-src="{PREFIX}%s" width="%d" height="%d" alt="" '
+                                'loading="lazy" decoding="async">') % (esc(back_src), w, h)
                     pages.append(('<div class="fpage%s"%s><div class="ffront">%s</div>'
-                                  '<div class="fback" aria-hidden="true"></div></div>') % (
-                        " is-current" if k == 0 else "", ' aria-hidden="true"' if k else "", tag))
+                                  '<div class="fback" aria-hidden="true">%s</div></div>') % (
+                        " is-current" if k == 0 else "", ' aria-hidden="true"' if k else "", tag, back))
                 body += ('<section class="block flipcal-block" style="margin-top:%dpx">'
                          '<div class="flipcal" data-flipcal style="--desk:%s;--ar:%s">'
                          '<div class="cal-set" aria-hidden="true"></div>'
