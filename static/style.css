@@ -192,8 +192,8 @@ body.page-dark .site-footer { color: #9a9a9e; }
 .dots button.on { background: var(--blue); box-shadow: 0 0 0 2px #fff; }
 
 /* card fan: a hand of cards; one at a time is "drawn" up out of the fan, then slips back */
-.stack { position: relative; aspect-ratio: 16 / 9; background: #15513e; overflow: hidden; --k: 1; --cw: 21%; }
-.scard { position: absolute; left: 50%; top: 27%; width: var(--cw); aspect-ratio: 595 / 808; margin-left: calc(var(--cw) / -2);
+.stack { position: relative; aspect-ratio: 16 / 9; background: #c4d6c8; overflow: hidden; --k: 1; --cw: 19%; }
+.scard { position: absolute; left: 50%; top: 20%; width: var(--cw); aspect-ratio: 595 / 808; margin-left: calc(var(--cw) / -2);
   transform-origin: 50% 190%; transform: rotate(calc(var(--a) * var(--k))); transition: transform .9s cubic-bezier(.3, .7, .2, 1); cursor: pointer; }
 .scard .face { position: absolute; inset: 0; display: block; border-radius: 3%; overflow: hidden; background: #234;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .9s cubic-bezier(.3, .7, .2, 1), box-shadow .9s, filter .6s; transform-origin: 50% 70%; }
@@ -289,7 +289,7 @@ body.page-dark .site-footer { color: #9a9a9e; }
 .flipcal {
   --turn-time: 1800ms;
   --front-lean: 22deg;
-  --rear-lean: -31deg;
+  --rear-lean: -32deg;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.37' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .30 0 0 0 0 .17 2.45 0 0 0 -1.53'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23g)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
   position: relative;
   aspect-ratio: var(--ar, 1184 / 940);
@@ -330,29 +330,61 @@ body.page-dark .site-footer { color: #9a9a9e; }
   filter: blur(clamp(3px, .65vw, 9px));
 }
 .flipcal .cal {
-  --camera-yaw: 23deg;
+  --camera-yaw: 29deg;
+  --stand-height: 104%;
+  --stand-recess: -5px;
+  --board-thickness: clamp(2px, .3vw, 4px);
+  --floor-depth: calc(tan(var(--front-lean)) - tan(var(--rear-lean)));
   position: absolute;
-  top: 35%;
+  top: 36.5%;
   left: 51%;
-  width: var(--cw, 49%);
+  width: calc(var(--cw, 49%) * .95);
   aspect-ratio: var(--pa, 748 / 578);
-  transform: translateX(-50%) rotateZ(-4deg) rotateX(-13deg) rotateY(var(--camera-yaw));
+  transform: translateX(-50%) rotateZ(-4deg) rotateX(-17deg) rotateY(var(--camera-yaw));
   transform-origin: 50% 0;
   transform-style: preserve-3d;
 }
-/* The bottom fold bridges the front and rear boards at the desk plane. */
+/* Both boards end at the same height. Their horizontal runs set the floor's two folds. */
 .flipcal .cal-floor,
 .flipcal .cal-shadow {
   position: absolute;
-  top: 104%;
+  top: var(--stand-height);
   transform-origin: 50% 0;
 }
 .flipcal .cal-floor {
   left: -.6%;
   right: -.6%;
-  height: 104%;
-  transform: rotateX(-90deg) translateY(-40%);
-  background: linear-gradient(180deg, #88601d, #e7b53f 53%, #d0992c 82%, #6e4613);
+  height: calc(var(--stand-height) * var(--floor-depth));
+  transform: translateZ(var(--stand-recess)) rotateX(90deg)
+    translateY(calc(100% * tan(var(--rear-lean)) / var(--floor-depth)));
+  transform-style: preserve-3d;
+  background: linear-gradient(90deg, rgba(255,221,130,.2), transparent 28%),
+              linear-gradient(180deg, #946625, #c89538 24%, #d8a840 66%, #ac792a);
+}
+.flipcal .cal-floor::before,
+.flipcal .cal-floor::after,
+.flipcal .cal-front::before,
+.flipcal .cal-rear::before {
+  content: "";
+  position: absolute;
+}
+.flipcal .cal-floor::before,
+.flipcal .cal-front::before,
+.flipcal .cal-rear::before {
+  inset: 0 auto 0 0;
+  width: var(--board-thickness);
+  transform: rotateY(90deg);
+  transform-origin: left;
+}
+.flipcal .cal-floor::before {
+  background: linear-gradient(90deg, #bc8a3d, #715021);
+}
+.flipcal .cal-floor::after {
+  inset: 100% 0 auto;
+  height: var(--board-thickness);
+  transform: rotateX(-90deg);
+  transform-origin: top;
+  background: linear-gradient(180deg, #b9873a, #7c5524);
 }
 .flipcal .cal-shadow {
   left: -2%;
@@ -384,16 +416,28 @@ body.page-dark .site-footer { color: #9a9a9e; }
   transform-origin: 50% 0;
 }
 .flipcal .cal-front {
-  inset: 0 -.6% -12% -.6%;
-  transform: rotateX(var(--front-lean)) translateZ(-5px);
-  background: linear-gradient(107deg, #d6a529, #f7d34d 30%, #eac039 73%, #c49125);
-  box-shadow: inset 0 1px #ffe485, inset 0 -2px rgba(103,63,14,.55), 0 1px 2px rgba(72,42,16,.33);
+  inset: 0 -.6% auto -.6%;
+  height: calc(var(--stand-height) / cos(var(--front-lean)));
+  transform: translateZ(var(--stand-recess)) rotateX(var(--front-lean));
+  transform-style: preserve-3d;
+  background: linear-gradient(107deg, #d7a632, #f4d060 30%, #e5b946 73%, #c08e31);
+  box-shadow: inset 0 1px #ffe485, inset 0 -1px rgba(255,226,151,.47);
+}
+.flipcal .cal-front::before {
+  background: linear-gradient(90deg, #b88739, #8a6027);
 }
 .flipcal .cal-rear {
-  inset: 0 -.6% -21% -.6%;
-  transform: rotateX(var(--rear-lean));
-  background: linear-gradient(115deg, #f8d353, #dbad37 20%, #bc8825 75%, #986419);
-  box-shadow: inset 0 -2px rgba(95,57,12,.47);
+  inset: 0 -.6% auto -.6%;
+  /* Extend the fold into the floor's thickness to avoid a subpixel gap. */
+  height: calc(var(--stand-height) / cos(var(--rear-lean)) + 1px);
+  transform: translateZ(var(--stand-recess)) rotateX(var(--rear-lean));
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, transparent 64%, rgba(104,62,19,.3)),
+              linear-gradient(110deg, #d6a744, #b17d29 35%, #8f5f24 76%);
+}
+.flipcal .cal-rear::before {
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #c29343, #e2ba6c);
 }
 .flipcal .cal-edges {
   inset: 0 -.7% -1.15% 0;
@@ -532,10 +576,10 @@ body.page-dark .site-footer { color: #9a9a9e; }
 }
 @media (max-width: 600px) {
   .flipcal .cal {
-    --camera-yaw: 14deg;
+    --camera-yaw: 23deg;
     top: 36%;
-    left: 49%;
-    width: calc(52% + 36px);
+    left: 48%;
+    width: calc(50% + 36px);
   }
   .flipcal { aspect-ratio: 4 / 5; }
 }
@@ -547,3 +591,10 @@ body.page-dark .site-footer { color: #9a9a9e; }
   .flipcal .fpage:not(:first-child) { visibility: hidden; }
   .flipcal .fpage:first-child { visibility: visible; }
 }
+
+.hero-vid { margin: 0; aspect-ratio: var(--ar, 16 / 9); overflow: hidden; background: #3da4de; }
+.vidpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.vidpair figure { margin: 0; aspect-ratio: var(--ar, 9 / 16); overflow: hidden; background: #000; }
+.extlink { color: var(--blue); text-decoration: none; }
+.extlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .vidpair { gap: 12px; } }

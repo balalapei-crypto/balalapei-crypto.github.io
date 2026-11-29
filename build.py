@@ -377,19 +377,23 @@ class Site:
 
     def project(self, p):
         slug = p["slug"]
-        title = (" " if p.get("title_size") == "line" else "<br>").join(esc(t) for t in p["title"])
+        title = "<br>".join(esc(t) for t in p["title"])
         small = {"sm": " title-sm", "md": " title-md", "line": " title-line"}.get(p.get("title_size"), "")
         status = '<p class="status">%s</p>' % esc(p["status"]) if p.get("status") else ""
         body = (
             '<div class="backlink"><a href="{PREFIX}./">&larr; All work</a></div>'
             '<section class="project-head"><h1 class="%s">%s</h1><div class="intro">%s<p>%s</p>'
-            '<p class="meta">%s</p></div></section>'
-        ) % (small.strip(), title, status, esc(p["intro"]), esc(p["meta"]))
+            '<p class="meta">%s</p>%s</div></section>'
+        ) % (small.strip(), title, status, esc(p["intro"]), esc(p["meta"]),
+             ('<p class="meta"><a class="extlink" href="%s" target="_blank" rel="noopener">%s &#8599;</a></p>' % (esc(p["link"]["url"]), esc(p["link"]["label"]))) if p.get("link") else "")
 
         if p.get("hero"):
             h = p["hero"]
             body += '<section class="hero">%s</section>' % self.figure(
                 slug, h, "hero", width=h.get("width"), eager=True, crop=h.get("crop"))
+        if p.get("hero_video"):
+            hv = p["hero_video"]
+            body += '<section class="hero"><figure class="hero-vid" style="--ar:%s">%s</figure></section>' % (hv["aspect"], video_tag(hv, hv["label"]))
         if p.get("hero_covers"):
             body += '<section class="hero hero-covers">%s</section>' % self.covers_media(
                 prepare_covers()[:29], "Thirty book covers, one for each country, changing one at a time")
@@ -432,6 +436,9 @@ class Site:
                     '<section class="block devices%s" style="margin-top:%dpx"><div class="stage">'
                     '<figure class="laptop"><div class="lid"><div class="lscreen" style="--ar:%s">%s</div><i class="cam"></i></div><div class="lbase"><i></i></div></figure>%s</div></section>') % (
                         "" if ph else " solo", blk.get("mt", 48), lp["aspect"], video_tag(lp, lp["label"]), phone)
+            elif t == "vidpair":
+                cells = "".join('<figure style="--ar:%s">%s</figure>' % (v["aspect"], video_tag(v, v["label"])) for v in blk["videos"])
+                body += '<section class="block vidpair" style="margin-top:%dpx">%s</section>' % (blk.get("mt", 20), cells)
             elif t == "flipcal":
                 pages = []
                 for k, im in enumerate(blk["images"]):
