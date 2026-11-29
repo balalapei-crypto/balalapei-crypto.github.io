@@ -252,7 +252,7 @@ body.page-dark .site-footer { color: #9a9a9e; }
 }
 
 /* card fan: a hand of cards; one at a time is "drawn" up out of the fan, then slips back */
-.stack { position: relative; aspect-ratio: 16 / 9; background: #c4d6c8; overflow: hidden; --k: 1; --cw: 19%; }
+.stack { position: relative; aspect-ratio: 16 / 9; background: #f6eec4; overflow: hidden; --k: 1; --cw: 19%; }
 .scard { position: absolute; left: 50%; top: 20%; width: var(--cw); aspect-ratio: 595 / 808; margin-left: calc(var(--cw) / -2);
   transform-origin: 50% 190%; transform: rotate(calc(var(--a) * var(--k))); transition: transform .9s cubic-bezier(.3, .7, .2, 1); cursor: pointer; }
 .scard .face { position: absolute; inset: 0; display: block; border-radius: 3%; overflow: hidden; background: #234;
