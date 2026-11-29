@@ -513,10 +513,9 @@
         },
         {
           "type": "swipe",
-          "mt": 56,
+          "mt": 24,
           "aspect": "1118 / 1600",
           "width": 46,
-          "caption": "The Forced Pause — a small picture book, 8 pages (work in progress)",
           "images": [
             {
               "src": "soul-breathing/book-1.jpg",

@@ -222,15 +222,16 @@ body.page-dark .site-footer { color: #9a9a9e; }
   height: 44px;
   padding: 0;
   border: 0;
-  background: var(--bg);
+  border-radius: 50%;
+  background: var(--yellow);
   color: var(--blue);
   font: 600 23px/1 var(--sans);
   cursor: pointer;
 }
-.swipe-prev { left: 12px; }
-.swipe-next { right: 12px; }
-.swipe-arrow:disabled, .swipe-arrow[aria-disabled="true"] { opacity: .5; cursor: default; }
-.swipe-arrow:not(:disabled, [aria-disabled="true"]):hover { background: var(--yellow); }
+.swipe-prev { left: -64px; }
+.swipe-next { right: -64px; }
+.swipe-arrow:disabled, .swipe-arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
+.swipe-arrow:not(:disabled, [aria-disabled="true"]):hover { background: var(--blue); color: #fff; }
 .swipe-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 10px; margin-top: 12px; }
 .swipe-dots { display: flex; flex-wrap: wrap; justify-content: center; }
 .swipe-dots button {
