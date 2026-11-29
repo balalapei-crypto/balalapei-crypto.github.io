@@ -103,7 +103,7 @@
       }
     ],
     "bio": [
-      "My work moves between two concerns: how art and design connect to social issues, and how we explore and heal ourselves.",
+      "I have long worked at the intersection of social issues and social design, making visual work for a number of nonprofit organisations. My work moves between two concerns: how art and design connect to social issues, and how we explore and heal ourselves.",
       "For years I have made visual and social design for One-Forty, a nonprofit supporting Southeast Asian migrant workers in Taiwan, where I am Design Manager. In my own practice, I turn inward."
     ],
     "education": [
@@ -118,12 +118,16 @@
     ],
     "experience": [
       {
-        "title": "Freelance Visual Designer · 2019 – Present",
-        "detail": "Clients and collaborators include ZAZA, Liang-shean Tang Social Welfare Foundation, Amnesty International Taiwan, and Kari (exhibition and book design)."
+        "title": "One-Forty · Design Manager · joined 2017",
+        "detail": "One-Forty is a Taiwan-based nonprofit, founded in 2015, that supports Southeast Asian migrant workers through education and systemic support; it says it has reached over 120,000 migrant workers. I joined in 2017 as its first in-house designer and became Design Manager in 2024. I lead design for brand identities, publications, exhibitions, websites and app interfaces."
       },
       {
-        "title": "One-Forty · Design Manager",
-        "detail": ""
+        "title": "Awards for One-Forty",
+        "detail": "One-Forty received the 2020 Golden Pin Design Award, Special Award for Social Design, and the 2021 Good Design Award Gold Award (Japan), both for its Good Book Companion learning kit."
+      },
+      {
+        "title": "Freelance Visual Designer · 2019 – Present",
+        "detail": "I designed books and brand materials for ZAZA, identity, merchandise and annual report materials for the Liang-shean Tang Social Welfare Foundation, and donor materials and annual reports for Amnesty International Taiwan. I also designed books and exhibition graphics for Kari."
       }
     ],
     "current_role": "Design Manager at One-Forty / Freelance Visual Designer",
@@ -452,7 +456,7 @@
       ],
       "blocks": [
         {
-          "type": "pair",
+          "type": "row",
           "mt": 56,
           "images": [
             {
@@ -464,29 +468,23 @@
               "src": "soul-breathing/moon.jpg",
               "name": "moon",
               "alt": "Soul Breathing piece: Moon"
-            }
-          ]
-        },
-        {
-          "type": "pair",
-          "mt": 20,
-          "images": [
+            },
             {
               "src": "soul-breathing/ehwaz.jpg",
               "name": "ehwaz",
               "alt": "Soul Breathing piece: Ehwaz"
-            },
-            {
-              "src": "soul-breathing/tiwaz.jpg",
-              "name": "tiwaz",
-              "alt": "Soul Breathing piece: Tiwaz"
             }
           ]
         },
         {
-          "type": "pair",
+          "type": "row",
           "mt": 20,
           "images": [
+            {
+              "src": "soul-breathing/tiwaz.jpg",
+              "name": "tiwaz",
+              "alt": "Soul Breathing piece: Tiwaz"
+            },
             {
               "src": "soul-breathing/laguz.jpg",
               "name": "laguz",
@@ -518,14 +516,51 @@
           ]
         },
         {
-          "type": "wide",
-          "width": 46,
+          "type": "swipe",
           "mt": 56,
+          "aspect": "1118 / 1600",
+          "width": 46,
+          "caption": "The Forced Pause — a small picture book, 8 pages (work in progress)",
           "images": [
             {
-              "src": "soul-breathing/logo-song.jpg",
-              "name": "logo-song",
-              "alt": "The lettering mark 鬆 (relax) for Soul Breathing"
+              "src": "soul-breathing/book-1.jpg",
+              "name": "book-1",
+              "alt": "Picture book page 1 of 8"
+            },
+            {
+              "src": "soul-breathing/book-2.jpg",
+              "name": "book-2",
+              "alt": "Picture book page 2 of 8"
+            },
+            {
+              "src": "soul-breathing/book-3.jpg",
+              "name": "book-3",
+              "alt": "Picture book page 3 of 8"
+            },
+            {
+              "src": "soul-breathing/book-4.jpg",
+              "name": "book-4",
+              "alt": "Picture book page 4 of 8"
+            },
+            {
+              "src": "soul-breathing/book-5.jpg",
+              "name": "book-5",
+              "alt": "Picture book page 5 of 8"
+            },
+            {
+              "src": "soul-breathing/book-6.jpg",
+              "name": "book-6",
+              "alt": "Picture book page 6 of 8"
+            },
+            {
+              "src": "soul-breathing/book-7.jpg",
+              "name": "book-7",
+              "alt": "Picture book page 7 of 8"
+            },
+            {
+              "src": "soul-breathing/book-8.jpg",
+              "name": "book-8",
+              "alt": "Picture book page 8 of 8"
             }
           ]
         }
@@ -548,15 +583,14 @@
           ]
         ]
       },
-      "hero_video": {
-        "src": "soul-breathing/hero-water.mp4",
-        "poster": "soul-breathing/hero-water.jpg",
-        "aspect": "2048 / 1240",
-        "label": "Soul Breathing lettering over a painted landscape; the blue sky ripples slowly like water"
-      },
       "link": {
         "label": "Instagram @soulbreathing_tw",
         "url": "https://www.instagram.com/soulbreathing_tw/"
+      },
+      "hero": {
+        "src": "soul-breathing/hero-water.jpg",
+        "name": "hero-water",
+        "alt": "Soul Breathing lettering over a painted landscape of grass and sky"
       }
     },
     {
@@ -573,9 +607,9 @@
       "intro": "An experimental series combining close-up photographs taken through a microscope lens with drawn lines, exploring the relationship between what I observe and what I feel.",
       "description": "Microscopic Explorations: an experimental series of close-up photographs taken through a microscope lens, combined with drawn lines.",
       "cover": {
-        "src": "microscopic-explorations/micro-01.jpg",
-        "name": "micro-01",
-        "alt": "Microscope photograph with drawn lines, composition 1"
+        "src": "microscopic-explorations/detail-03.jpg",
+        "name": "detail-03",
+        "alt": "Detail of composition 4"
       },
       "about_heading": [
         "About",
@@ -858,8 +892,8 @@
       "slug": "exhibition-visual-design",
       "ready": true,
       "title": [
-        "Home Isolation, 100 Days",
-        "Traveling in My Room"
+        "100 Days at Home",
+        "Travelling in My Room"
       ],
       "title_size": "line",
       "card_title": "Exhibition Visual Design",
@@ -878,8 +912,8 @@
       ],
       "about": [
         "Kari’s exhibition grew out of a hundred days of isolation at home in 2021, when she revisited travel memories every day. I designed its visual language: posters, wall graphics, game boards that guide visitors, and a set of fortune slips.",
-        "In 2021, during the pandemic, the artist Chang Wei was confined to her home in Wanhua for 100 days. Through 30 hours of self-hypnosis meditation and 100 hours of tidying and writing, she produced 100,000 words and sorted out 800 photographs, retrieving inspirations and memories she thought were long lost.",
-        "After this long stretch at home, we have to ask: is the pandemic reminding a species racing ahead in arrogance to slow down, and to turn its attention from the chase outside back to the world within? The exhibition carries the games she played in her room into the gallery. Combining photography, video, writing and interactive games, it invites visitors to find the beauty of everyday life with fresh eyes, to care about issues in the corners of the world, and to reconnect with their own memories. Come play while you look, and meet yourself again in an immersive experience.",
+        "In 2021, during the pandemic, the artist Chang Wei spent 100 days at home in Wanhua. Through 30 hours of self-hypnosis meditation and 100 hours of tidying and writing, she produced 100,000 words and sorted out 800 photographs, retrieving inspirations and memories she thought were long lost.",
+        "After this long stretch at home, we may ask whether the pandemic is reminding a world racing ahead to slow down, and to turn its attention from the chase outside back to the world within. The exhibition carries the games she played in her room into the gallery. Combining photography, video, writing and interactive games, it invites visitors to find the beauty of everyday life with fresh eyes, to care about issues in the corners of the world, and to reconnect with their own memories. Come play while you look, and meet yourself again in an immersive experience.",
         "The visual design follows the concept of the exhibition with a playful, minimal and fantastical language, hoping to reconnect the inner child so that everyone can play together in this one big room."
       ],
       "role": [
@@ -1148,7 +1182,7 @@
         "left": [
           [
             "Organizer",
-            "Department of Youth Development, Taipei City Government"
+            "Taipei City Youth Development Office"
           ],
           [
             "Exhibition planning",
@@ -1167,6 +1201,14 @@
           [
             "Designer",
             "Chian-Pei Yang"
+          ],
+          [
+            "Curator",
+            "吳胤宏"
+          ],
+          [
+            "Exhibition installation team",
+            "金冠瑤、甘少怡、郭碧晴、蘇鈺涵"
           ]
         ]
       }
@@ -1328,8 +1370,8 @@
       "intro": "A 2025 desk calendar made as a thank-you gift for supporters of Amnesty International Taiwan, built on the organisation's signature yellow and a month-by-month selection of human-rights photography.",
       "description": "Amnesty International Taiwan 2025 desk calendar: a donor appreciation gift in the organisation's yellow, pairing each month with human-rights photography.",
       "cover": {
-        "src": "amnesty-calendar/01-cover.jpg",
-        "name": "01-cover",
+        "src": "amnesty-calendar/cover-home.jpg",
+        "name": "cover-home",
         "alt": "Amnesty International Taiwan 2025 desk calendar with a yellow sunburst cover"
       },
       "about_heading": [

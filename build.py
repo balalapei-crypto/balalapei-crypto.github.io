@@ -24,7 +24,7 @@ WIDTHS = (800, 1600, 2400)
 NEEDS_ALPHA = {"logo-foundation"}  # the only PNG with real transparency
 PLACEHOLDERS = "--placeholders" in sys.argv
 BUILD_VERSION = int(time.time())
-SITE_URL = "https://balalapei-crypto.github.io/"  # set to the live address (e.g. "https://name.github.io/peipei-portfolio/") before publishing
+SITE_URL = "https://balalapei-crypto.github.io/"  # switch to "https://peipeiyang.com/" AND re-add the CNAME file only after the domain is bought and DNS points at GitHub Pages
 
 
 def esc(s):
@@ -468,6 +468,32 @@ class Site:
                     k + 1, ' class="on"' if k == 0 else "") for k in range(len(blk["images"])))
                 body += ('<section class="block carousel-block" style="margin-top:%dpx"><div class="carousel" data-carousel style="--ar:%s">'
                          '%s<div class="dots">%s</div></div></section>') % (blk.get("mt", 32), blk.get("aspect", "3 / 2"), slides, dots)
+            elif t == "swipe":
+                images = blk["images"]
+                if not images:
+                    continue
+                width = max(1, min(100, blk.get("width", 46)))
+                sizes = "(max-width: 700px) calc(100vw - 2 * clamp(20px, 6vw, 40px)), calc(%g * (100vw - 2 * clamp(20px, 10vw, 260px)))" % (width / 100)
+                count = len(images)
+                caption = blk.get("caption")
+                label = blk.get("label") or caption or "Image gallery"
+                slides = []
+                for n, im in enumerate(images, 1):
+                    tag = self.img_tag(slug, make_image(im["src"], slug, im["name"]), im["alt"], sizes, eager=(n == 1))
+                    slides.append('<div class="swipe-slide" role="group" aria-roledescription="slide" aria-label="%d of %d">%s</div>' % (
+                        n, count, tag))
+                dots = "".join('<button type="button" aria-label="Show page %d of %d"%s disabled></button>' % (
+                    n, count, ' aria-current="true"' if n == 1 else "") for n in range(1, count + 1))
+                body += (
+                    '<section class="block swipe-block" style="margin-top:%dpx">'
+                    '<div class="swipe" data-swipe role="region" aria-roledescription="carousel" aria-label="%s" style="--ar:%s;--swipe-width:%g%%">'
+                    '<div class="swipe-frame"><div class="swipe-track" tabindex="0">%s</div>'
+                    '<button class="swipe-arrow swipe-prev" type="button" aria-label="Previous page" disabled><span aria-hidden="true">&larr;</span></button>'
+                    '<button class="swipe-arrow swipe-next" type="button" aria-label="Next page" disabled><span aria-hidden="true">&rarr;</span></button></div>'
+                    '<div class="swipe-controls"><div class="swipe-dots">%s</div><span class="swipe-counter">1 / %d</span></div>%s'
+                    '</div></section>') % (
+                    blk.get("mt", 32), esc(label), esc(blk.get("aspect", "5 / 7")), width, "".join(slides),
+                    dots, count, '<p class="swipe-caption">%s</p>' % esc(caption) if caption else "")
             elif t == "stack":
                 nums = blk["cards"]
                 cards = prepare_cards(nums, 480)
@@ -589,6 +615,7 @@ def main():
     from extras import write_extras
     pages = [""] + ["about/"] + ["%s/" % p["slug"] for p in site.ready]
     write_extras(PUBLIC, site_url=SITE_URL, pages=pages)
+    # custom domain: when peipeiyang.com is live, add write("CNAME", "peipeiyang.com\n") here so it survives every build
     prune_assets()
     if "--serve" in sys.argv:
         os.chdir(PUBLIC)

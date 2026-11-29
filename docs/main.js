@@ -106,6 +106,54 @@
   });
 })();
 
+/* Picture-book gallery: follow the native scroll position. */
+(function () {
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-swipe]').forEach(function (el) {
+    var track = el.querySelector('.swipe-track');
+    var slides = track.children;
+    var dots = el.querySelectorAll('.swipe-dots button');
+    var counter = el.querySelector('.swipe-counter');
+    var prev = el.querySelector('.swipe-prev');
+    var next = el.querySelector('.swipe-next');
+    var current = 0;
+
+    function sync() {
+      var step = slides.length > 1 ? slides[1].offsetLeft : 1;
+      var index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+      if (index !== current) {
+        dots[current].removeAttribute('aria-current');
+        current = index;
+        dots[current].setAttribute('aria-current', 'true');
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+      }
+      prev.setAttribute('aria-disabled', current === 0);
+      next.setAttribute('aria-disabled', current === slides.length - 1);
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= slides.length) return;
+      track.scrollTo({ left: slides[index].offsetLeft, behavior: motion.matches ? 'instant' : 'smooth' });
+    }
+
+    track.addEventListener('scroll', sync, { passive: true });
+    prev.addEventListener('click', function () { goTo(current - 1); });
+    next.addEventListener('click', function () { goTo(current + 1); });
+    dots.forEach(function (dot, index) {
+      dot.addEventListener('click', function () { goTo(index); });
+      dot.disabled = false;
+    });
+    el.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      goTo(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    sync();
+    prev.disabled = next.disabled = false;
+  });
+})();
+
 /* Videos: play only while on screen (saves battery and data); show controls instead if motion is reduced. */
 (function () {
   var vids = document.querySelectorAll('video.autovid');
